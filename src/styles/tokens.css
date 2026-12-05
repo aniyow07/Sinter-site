@@ -1,0 +1,88 @@
+/* Colours, type and sizes. The page has two looks, light and dark (the
+   data-look attribute on <html>, set before first paint by index.html). The
+   sampler itself (3D unit and demo panel) is the same dark-metal unit in both;
+   js/core/looks.js reads these values for the 3D unit. */
+
+@font-face { font-family: "Atkinson"; src: url("/fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson"; src: url("/fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("/fonts/BarlowSemiCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "LCD"; src: url("/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Marker"; src: url("/fonts/PermanentMarker-Regular.ttf") format("truetype"); font-display: swap; }
+
+:root {
+  /* ---- page, light */
+  color-scheme: light;
+  --page-bg: #ecebe7;
+  --text: #17181b;
+  --text-muted: #4a4c50;
+  --label: #6a6c70;
+  --line: #d6d5cf;
+  --surface: #f4f3f0;
+  --btn-bg: #17181b;
+  --btn-text: #ffffff;
+  --btn-line: #17181b;
+  --focus: #ff6a2b;
+
+  /* ---- the sampler, same in both looks */
+  /* faceplate: dark brushed metal */
+  --plate: #8d9190;
+  --plate-edge: #6c706f;
+  --panel-bg: repeating-linear-gradient(90deg, #8d9190 0 2px, #898d8c 2px 3px, #919594 3px 5px);
+  --chassis: #5e6362;
+  --ink: #141518;
+  --well: #0f1011;
+
+  /* keys */
+  --key-face: #d5d7d5;
+  --key-hover: #e0e2e0;
+  --key-edge: #8a8e8d;
+  --key-text: #141518;
+  --key-dark: #111214;
+  --key-red: #a81500;
+
+  /* pads: dark rubber; lit is the accent colour */
+  --pad-face: #34383a;
+  --pad-hover: #3d4244;
+  --pad-edge: #1f2223;
+  --pad-on: #ff6a2b;
+  --pad-on-edge: #c23f0c;
+  --pad-on-hi: #ffa06f;
+  --pad-queued: #7d3d22;
+
+  /* names, LCD, LEDs, faders */
+  --tape: #e2dcc8;
+  --tape-ink: #141518;
+  --lcd: #9fb37f;
+  --lcd-ink: #15200e;
+  --led-off: #4a120a;
+  --led-on: #ff2a12;
+  --fader-cap: #232627;
+
+  /* ---- type: one font per role */
+  --font-logo: "Atkinson", system-ui, sans-serif;
+  --logo-weight: 700;
+  --font-heading: "Barlow", "Arial Narrow", sans-serif;
+  --font-body: "Atkinson", system-ui, sans-serif;
+  --font-ui: "Barlow", "Arial Narrow", sans-serif;
+  --font-lcd: "LCD", ui-monospace, monospace;
+  --font-tape: "Marker", "Comic Sans MS", cursive;
+
+  /* ---- layout */
+  --page-max: 1248px;
+  --gutter: clamp(20px, 6vw, 96px);
+  --radius: 3px;
+}
+
+/* ---- page, dark */
+:root[data-look="dark"] {
+  color-scheme: dark;
+  --page-bg: #121315;
+  --text: #eceae4;
+  --text-muted: #a9a8a2;
+  --label: #7d7c78;
+  --line: #26282b;
+  --surface: #1a1b1e;
+  --btn-bg: #eceae4;
+  --btn-text: #121315;
+  --btn-line: #4a4b4e;
+}

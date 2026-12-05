@@ -1,0 +1,7 @@
+.nav { position: relative; z-index: 2; }
+.nav > :global(.wrap) { display: flex; align-items: center; gap: 28px; min-height: 96px; }
+.logo { font: var(--logo-weight) 30px/1 var(--font-logo); text-decoration: none; letter-spacing: .3px; margin-right: auto; }
+.links { display: flex; gap: 28px; }
+.links a { font: 600 17px/1 var(--font-ui); text-decoration: none; text-underline-offset: 5px; }
+.links a:hover { text-decoration: underline; }
+@media (max-width: 860px) { .links { display: none; } }

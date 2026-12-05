@@ -1,0 +1,33 @@
+/* Sections below the hero. */
+
+/* demo */
+.demoScroll { margin-top: 40px; overflow-x: auto; padding-bottom: 8px; }
+.hint { margin-top: 18px; font-size: 15px; color: var(--label); }
+
+/* cards: how it works, under the hood */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 26px; }
+.card p { margin: 0; color: var(--text-muted); }
+.card > :global(.mono) { color: var(--label); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+.steps h3 { font-size: 30px; margin: 14px 0 8px; }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+
+.tech { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px; }
+.tech .card { padding: 22px; font-size: 16px; line-height: 1.5; }
+.tech h3 { color: var(--text); margin: 0 0 10px; letter-spacing: .06em; }
+@media (max-width: 1000px) { .tech { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .tech { grid-template-columns: 1fr; } }
+
+/* screenshots */
+.shots { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-top: 36px; }
+.shotsSide { display: grid; gap: 16px; }
+.shot { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 8px; display: grid; place-items: center; min-height: 180px; color: var(--label); }
+@media (max-width: 860px) { .shots { grid-template-columns: 1fr; } }
+
+/* download */
+.download > :global(.wrap) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
+.note { color: var(--label); margin-top: 12px; }
+
+/* footer */
+.footer { padding: 36px 0 48px; font-size: 15px; color: var(--text-muted); }
+.footer > :global(.wrap) { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }

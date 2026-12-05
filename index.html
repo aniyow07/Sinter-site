@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sinter: split any song, jam with the parts</title>
+    <meta name="description" content="Sinter is a free Windows app that splits songs into stems on your own GPU and locks them to one tempo and key so you can mash them up live." />
+    <meta name="theme-color" content="#ecebe7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/BarlowSemiCondensed-SemiBold.ttf" as="font" type="font/ttf" crossorigin />
+    <script>
+      // light or dark before first paint: ?look=, else the last pick, else the system setting
+      (() => {
+        let pick = new URLSearchParams(location.search).get('look');
+        try { pick ||= localStorage.getItem('sinter.look'); } catch { /* private mode */ }
+        if (pick !== 'light' && pick !== 'dark') pick = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.look = pick;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
