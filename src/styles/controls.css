@@ -40,6 +40,7 @@
 }
 .lcd__row { display: flex; justify-content: space-between; gap: 16px; white-space: nowrap; }
 .lcd__row span { overflow: hidden; text-overflow: ellipsis; }
+.lcd__row span:last-child { flex: none; }
 
 .tape {
   display: block; background: var(--tape); color: var(--tape-ink);

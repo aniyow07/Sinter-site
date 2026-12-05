@@ -50,10 +50,10 @@ export function Keys() {
 
   return (
     <>
-      {['1 Stutter', '2 Filter', '3 Tape stop'].map((label, i) => (
+      {['1 Stutter', '2 Gate', '3 Tape stop'].map((label, i) => (
         <Keycap key={label} label={label} x0={fx.spans[i][0]} x1={fx.spans[i][1]} y0={fx.y0} y1={fx.y1} />
       ))}
-      {SECTIONS.map((label, i) => (
+      {SECTIONS.map(({ name: label }, i) => (
         <Keycap key={label} label={label} x0={sk.spans[i][0]} x1={sk.spans[i][1]} y0={sk.y0} y1={sk.y1} />
       ))}
       {LAYOUT.sideKeys.map((k) => (

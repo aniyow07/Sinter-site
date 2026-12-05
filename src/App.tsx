@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { DemoAudio } from './demo/audio';
 import { DEMO } from './demo/catalog';
 import { createJamStore } from './demo/jamStore';
 import { Transport } from './lib/transport';
@@ -15,6 +16,7 @@ export function App() {
   // one jam and one musical clock, shared by the 3D hero and the demo panel
   const [jam] = useState(createJamStore);
   const [transport] = useState(() => new Transport({ bpm: DEMO.bpm }));
+  const [audio] = useState(() => new DemoAudio(jam, transport));
 
   return (
     <>
@@ -22,9 +24,9 @@ export function App() {
       <Nav />
       <main id="top">
         <Hero jam={jam} transport={transport} />
-        <Demo jam={jam} transport={transport} />
-        <HowItWorks />
+        <Demo jam={jam} transport={transport} audio={audio} />
         <Screenshots />
+        <HowItWorks />
         <UnderTheHood />
         <Download />
       </main>

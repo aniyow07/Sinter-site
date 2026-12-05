@@ -1,10 +1,10 @@
 // The playable jam panel: the app's jam screen, cut down for the browser.
-// No audio yet: the panel only drives the jam state; an audio engine will
-// subscribe to the same state later.
-import { useRef, type KeyboardEvent } from 'react';
+// The panel drives the jam state; DemoAudio listens to it and plays.
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { useStore } from '../lib/store';
 import { usePlaying, type Transport } from '../lib/transport';
-import { DEMO, EFFECTS, SECTIONS, SONGS, STEMS, type Effect } from './catalog';
+import { DEMO, EFFECTS, ROWS, SECTIONS, SONGS, STEMS, type Effect } from './catalog';
+import type { DemoAudio } from './audio';
 import { lcdPartLine, type JamStore } from './jamStore';
 import { useBeat } from './useBeat';
 import styles from './JamPanel.module.css';
@@ -12,6 +12,7 @@ import styles from './JamPanel.module.css';
 interface Props {
   jam: JamStore;
   transport: Transport;
+  audio: DemoAudio;
 }
 
 /** An effect key that applies its effect while held, by pointer or keyboard. */
@@ -36,14 +37,37 @@ function EffectKey({ effect, held, jam }: { effect: Effect; held: boolean; jam: 
   );
 }
 
-export function JamPanel({ jam, transport }: Props) {
+export function JamPanel({ jam, transport, audio }: Props) {
   const state = useStore(jam);
   const playing = usePlaying(transport);
   const { beat, hit } = useBeat(transport, playing);
   const held = useRef<string | null>(null);
+  const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle');
+  const onPlay = () => {
+    if (status === 'loading') return;
+    if (!playing) setStatus('loading');
+    audio.toggle().then(() => setStatus('idle'), () => setStatus('error'));
+  };
+  // the song picker takes the place of the pads, like the app's Songs screen
+  const [picking, setPicking] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const chosen = state.songs.length;
+  const closePicker = () => {
+    if (chosen === 0) return;
+    setPicking(false);
+    setNotice(null);
+  };
+  const onChoose = (song: number) => {
+    setNotice(jam.chooseSong(song) ? null : `${ROWS} songs at most: take one out first`);
+  };
+
+  const title = status === 'loading' ? 'Loading parts...' : status === 'error' ? 'No sound: try again'
+    : picking ? `Choose ${ROWS} songs` : DEMO.title;
+  const line = picking ? notice ?? `${chosen} of ${ROWS} chosen` : lcdPartLine(state);
 
   // number keys 1-3 hold effects while focus is inside the panel
   const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Escape' && picking) closePicker();
     const fx = EFFECTS.find((f) => f.key === e.key);
     if (!fx || e.repeat) return;
     held.current = fx.id;
@@ -60,8 +84,8 @@ export function JamPanel({ jam, transport }: Props) {
 
       <div className={styles.top}>
         <div className="lcd" aria-live="polite">
-          <div className="lcd__row"><span>{DEMO.title}</span><span>{DEMO.bpm} BPM</span></div>
-          <div className="lcd__row"><span>{lcdPartLine(state)}</span><span>{DEMO.key}</span></div>
+          <div className="lcd__row"><span>{title}</span><span>{DEMO.bpm} BPM</span></div>
+          <div className="lcd__row"><span>{line}</span><span>{DEMO.key}</span></div>
         </div>
         <div className={styles.leds} aria-hidden="true">
           {Array.from({ length: transport.beatsPerBar }, (_, i) => (
@@ -73,27 +97,50 @@ export function JamPanel({ jam, transport }: Props) {
         </div>
       </div>
 
-      <ol className={styles.songs}>
-        {SONGS.map((song) => <li key={song.id} className="tape">{song.title}</li>)}
-      </ol>
+      {picking ? (
+        <div className={styles.picker}>
+          <div className={styles.pickerHead}>Each song you choose becomes a row of pads, up there on the unit too.</div>
+          <div className={styles.list}>
+            {SONGS.map((song, s) => {
+              const row = state.songs.indexOf(s);
+              return (
+                <button key={song.id} type="button" className={styles.song} aria-pressed={row >= 0} onClick={() => onChoose(s)}>
+                  <span>{song.title}</span>
+                  {row >= 0 && <span className={styles.row} aria-label={`row ${row + 1}`}>{row + 1}</span>}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ) : (
+        <>
+          <ol className={styles.songs}>
+            {Array.from({ length: ROWS }, (_, row) => (
+              <li key={row} className="tape">{state.songs[row] === undefined ? '' : SONGS[state.songs[row]].title}</li>
+            ))}
+          </ol>
 
-      <div>
-        <div className={styles.heads} aria-hidden="true">
-          {STEMS.map((stem) => <span key={stem.id}>{stem.name}</span>)}
-        </div>
-        <div className={styles.grid}>
-          {SONGS.map((song, s) => STEMS.map((stem, c) => {
-            const on = state.active[c] === s;
-            return (
-              <button
-                key={`${song.id}-${stem.id}`} type="button" aria-pressed={on} aria-label={`${song.title} ${stem.name}`}
-                className={`${styles.pad}${on && hit ? ` ${styles.hit}` : ''}`}
-                onClick={() => jam.togglePad(s, c)}
-              />
-            );
-          }))}
-        </div>
-      </div>
+          <div>
+            <div className={styles.heads} aria-hidden="true">
+              {STEMS.map((stem) => <span key={stem.id}>{stem.name}</span>)}
+            </div>
+            <div className={styles.grid}>
+              {Array.from({ length: ROWS }, (_, row) => STEMS.map((stem, c) => {
+                const s = state.songs[row];
+                if (s === undefined) return <button key={`${row}-${stem.id}`} type="button" className={styles.pad} disabled aria-label="Empty row" />;
+                const on = state.active[c] === s;
+                return (
+                  <button
+                    key={`${SONGS[s].id}-${stem.id}`} type="button" aria-pressed={on} aria-label={`${SONGS[s].title} ${stem.name}`}
+                    className={`${styles.pad}${on && hit ? ` ${styles.hit}` : ''}`}
+                    onClick={() => jam.togglePad(s, c)}
+                  />
+                );
+              }))}
+            </div>
+          </div>
+        </>
+      )}
 
       <div className={styles.mixer}>
         <div className={styles.mixerTitle}>Volume</div>
@@ -113,7 +160,7 @@ export function JamPanel({ jam, transport }: Props) {
 
       <div className={styles.bottom}>
         <div className={styles.sections}>
-          {SECTIONS.map((name, i) => (
+          {SECTIONS.map(({ name }, i) => (
             <div key={name} className={styles.section}>
               <span className={`led led--bar${i === state.section ? ' is-on' : ''}`} />
               <button type="button" className="key" aria-pressed={i === state.section} onClick={() => jam.setSection(i)}>
@@ -123,7 +170,13 @@ export function JamPanel({ jam, transport }: Props) {
           ))}
         </div>
         <div className={styles.transport}>
-          <button type="button" className="key key--dark key--big" onClick={() => transport.toggle()}>
+          <button
+            type="button" className="key key--big" aria-pressed={picking} disabled={picking && chosen === 0}
+            onClick={() => (picking ? closePicker() : setPicking(true))}
+          >
+            {picking ? 'Done' : 'Songs'}
+          </button>
+          <button type="button" className="key key--dark key--big" onClick={onPlay}>
             {playing ? 'Stop' : 'Play'}
           </button>
         </div>

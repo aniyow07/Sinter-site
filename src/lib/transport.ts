@@ -39,6 +39,13 @@ export class Transport {
     this.emit();
   }
 
+  /** Start counting from a given clock time (the audio engine starts on a scheduled beat). */
+  playAt(time: number): void {
+    if (this.startedAt !== null) return;
+    this.startedAt = time;
+    this.emit();
+  }
+
   stop(): void {
     if (this.startedAt === null) return;
     this.startedAt = null;

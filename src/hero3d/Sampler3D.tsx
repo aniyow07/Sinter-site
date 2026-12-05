@@ -107,7 +107,7 @@ export default function Sampler3D({ jam, transport, textRef }: Sampler3DProps) {
               <Lcd />
               <BeatLeds />
               <Keys />
-              <Names />
+              <Names jam={jam} />
               <Pads />
               <Faders />
               <ContactShadow />

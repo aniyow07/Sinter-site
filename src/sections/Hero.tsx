@@ -7,12 +7,6 @@ import styles from './Hero.module.css';
 // three.js is the heaviest part of the page: load it after the text is up
 const Sampler3D = lazy(() => import('../hero3d/Sampler3D'));
 
-const SPECS = [
-  { label: 'Stems', value: '4' },
-  { label: 'Split time', value: '~3 min' },
-  { label: 'Runs on', value: 'your PC' },
-  { label: 'Price', value: 'Free' },
-];
 
 export function Hero({ jam, transport }: { jam: JamStore; transport: Transport }) {
   const text = useRef<HTMLDivElement>(null);
@@ -38,11 +32,7 @@ export function Hero({ jam, transport }: { jam: JamStore; transport: Transport }
         </ErrorBoundary>
       </div>
       <div className={`wrap ${styles.foot}`}>
-        <dl className={styles.specs}>
-          {SPECS.map((s) => (
-            <div key={s.label}><dt className="mono">{s.label}</dt><dd>{s.value}</dd></div>
-          ))}
-        </dl>
+        <p className={styles.note}><b>Free for Windows.</b> Runs on your own graphics card. No account, nothing uploaded.</p>
       </div>
     </section>
   );

@@ -3,6 +3,7 @@ import styles from './Nav.module.css';
 
 const LINKS = [
   { href: '#demo', label: 'Demo' },
+  { href: '#shots', label: 'The app' },
   { href: '#how', label: 'How it works' },
   { href: '#tech', label: 'Under the hood' },
   { href: '#download', label: 'Download' },

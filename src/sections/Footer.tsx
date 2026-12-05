@@ -5,7 +5,7 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className="wrap">
         <span>Sinter, made by Ani.</span>
-        <span>Built on Mel-Band RoFormer, HT Demucs, Beat This!, SongFormer, MuQ and MusicFM.</span>
+        <span>Free, no account.</span>
       </div>
     </footer>
   );

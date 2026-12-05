@@ -1,7 +1,7 @@
-// What the demo can play. Songs are placeholders until the real ones are
-// chosen; each will get short pre-split stem clips under public/audio/<id>/.
+// What the demo can play: 16-bar clips of each song, split by Sinter and
+// locked offline to one tempo and key, under public/audio/<id>/<stem>.mp3.
 
-export const DEMO = { title: 'Web demo', bpm: 112, key: 'A minor' } as const;
+export const DEMO = { title: 'Daft Punk jam', bpm: 120, key: 'F# minor', bars: 16 } as const;
 
 export interface Stem {
   id: string;
@@ -22,13 +22,31 @@ export interface Song {
 }
 
 export const SONGS: readonly Song[] = [
-  { id: 'song-a', title: 'Song A' },
-  { id: 'song-b', title: 'Song B' },
-  { id: 'song-c', title: 'Song C' },
-  { id: 'song-d', title: 'Song D' },
+  { id: 'hbfs', title: 'Harder Better Faster Stronger' },
+  { id: 'digital-love', title: 'Digital Love' },
+  { id: 'crescendolls', title: 'Crescendolls' },
+  { id: 'high-life', title: 'High Life' },
+  { id: 'aerodynamic', title: 'Aerodynamic' },
+  { id: 'too-long', title: 'Too Long' },
+  { id: 'voyager', title: 'Voyager' },
+  { id: 'face-to-face', title: 'Face to Face' },
+  { id: 'get-lucky', title: 'Get Lucky' },
+  { id: 'short-circuit', title: 'Short Circuit' },
 ];
 
-export const SECTIONS = ['Whole song', 'Verse', 'Chorus', 'Bridge'] as const;
+/** How many songs the jam holds at once: the 3D unit in the hero has four rows. */
+export const ROWS = 4;
+
+/** Where a stem clip lives on the site. */
+export const clipUrl = (song: Song, stem: Stem): string => `${import.meta.env.BASE_URL}audio/${song.id}/${stem.id}.mp3`;
+
+/** Loop regions of the clip, in bars: the section keys of the demo. */
+export const SECTIONS = [
+  { name: 'Whole clip', from: 0, to: 16 },
+  { name: 'First half', from: 0, to: 8 },
+  { name: 'Second half', from: 8, to: 16 },
+  { name: 'Last 4 bars', from: 12, to: 16 },
+] as const;
 
 export interface Effect {
   id: string;
@@ -39,6 +57,6 @@ export interface Effect {
 
 export const EFFECTS: readonly Effect[] = [
   { id: 'stutter', name: 'Stutter', key: '1' },
-  { id: 'filter', name: 'Filter', key: '2' },
+  { id: 'gate', name: 'Gate', key: '2' },
   { id: 'tapestop', name: 'Tape stop', key: '3' },
 ];

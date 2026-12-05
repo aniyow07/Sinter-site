@@ -1,26 +1,29 @@
-import { Section } from './Section';
 import styles from './content.module.css';
 
 const PARTS = [
-  { title: 'Audio engine', text: 'Lock-free threads, nothing allocates in the audio callback, every change lands on the beat.' },
-  { title: 'Stem split', text: 'Mel-Band RoFormer and HT Demucs through ONNX Runtime on the GPU, each checked against PyTorch.' },
-  { title: 'Analysis', text: 'Beats, bar 1, key and song sections, detected on device.' },
-  { title: 'Interface', text: 'SDL3 GPU and Dear ImGui, styled after real studio hardware, 12 themes.' },
+  { title: 'Audio', text: "Every change lands on the beat. The audio thread never waits on anything, so it doesn't crackle when you hammer the pads." },
+  { title: 'Splitting', text: 'Mel-Band RoFormer for vocals and HT Demucs for the rest, run with ONNX Runtime on the GPU and checked against the original PyTorch models.' },
+  { title: 'Listening', text: 'Beats, bar 1, key and song sections are worked out on your PC with Beat This! and SongFormer.' },
+  { title: 'Look', text: 'Drawn with SDL3 and Dear ImGui, styled after real studio hardware, in 12 themes.' },
 ];
 
 export function UnderTheHood() {
   return (
-    <Section id="tech" title="Under the hood" lead="Native C++20. No Electron, no web view, no cloud: everything runs on your PC.">
-      <div className="wrap">
-        <div className={styles.tech}>
-          {PARTS.map((part) => (
-            <div key={part.title} className={styles.card}>
-              <h3 className="mono">{part.title}</h3>
-              <p>{part.text}</p>
-            </div>
-          ))}
+    <section className="section" id="tech">
+      <div className={`wrap ${styles.hood}`}>
+        <div>
+          <h2>Under the hood</h2>
+          <p className="lead">Native C++. No browser inside, no cloud. Your songs never leave your PC.</p>
+        </div>
+        <div>
+          <dl>
+            {PARTS.map((p) => (
+              <div key={p.title}><dt>{p.title}</dt><dd>{p.text}</dd></div>
+            ))}
+          </dl>
+          <p className={styles.credits}>Thanks to the people behind Mel-Band RoFormer, HT Demucs, Beat This!, SongFormer, MuQ and MusicFM.</p>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }

@@ -3,7 +3,7 @@
 .jam {
   --cols: 4;
   min-width: 1080px;
-  display: grid; grid-template-columns: 190px 1fr 250px; gap: 18px 22px;
+  display: grid; grid-template-columns: 230px 1fr 250px; gap: 18px 22px;
   padding: 28px; border-radius: 8px;
   color: var(--ink);
   background: var(--panel-bg);
@@ -25,14 +25,15 @@
 .fx > :global(.key) { min-height: 52px; padding: 0 14px; font-size: 17px; white-space: nowrap; }
 
 /* songs + grid + mixer */
-.songs { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 84px; gap: 12px; margin-top: 48px; }
+.songs { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 48px; gap: 8px; margin-top: 48px; }
+.songs > :global(.tape) { font-size: 15px; padding: 10px 12px; }
 .songs > :global(.tape) { align-self: center; }
 .heads { display: grid; grid-template-columns: repeat(var(--cols), 1fr); text-align: center; font: 600 17px/1 var(--font-ui); height: 26px; margin-top: 10px; }
-.grid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); grid-auto-rows: 84px; gap: 12px; background: var(--well); border-radius: 4px; padding: 12px; }
+.grid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); grid-auto-rows: 48px; gap: 8px; background: var(--well); border-radius: 4px; padding: 12px; }
 
 .pad {
   border: 0; border-radius: var(--radius); cursor: pointer; padding: 0;
-  background: var(--pad-face); border-bottom: 6px solid var(--pad-edge);
+  background: var(--pad-face); border-bottom: 5px solid var(--pad-edge);
   transition: transform 50ms, background-color 80ms;
 }
 .pad:hover { background: var(--pad-hover); }
@@ -61,5 +62,28 @@
 .sections { display: flex; gap: 10px; }
 .section { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .section > :global(.key) { min-width: 128px; }
-.transport { margin-left: auto; }
+.transport { margin-left: auto; display: flex; gap: 10px; }
 .transport > :global(.key) { min-width: 150px; }
+
+/* empty rows (fewer than four songs chosen) */
+.pad:disabled { cursor: default; opacity: .45; }
+.pad:disabled:hover { background: var(--pad-face); }
+
+/* the song picker, in place of the tapes and pads; as tall as the pad grid */
+.picker { grid-column: 1 / 3; min-width: 0; }
+.pickerHead { font: 600 17px/1 var(--font-ui); height: 26px; margin-top: 10px; }
+.list {
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, 1fr); grid-auto-flow: column;
+  gap: 8px; height: 240px; padding: 12px; background: var(--well); border-radius: 4px;
+}
+.song {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0;
+  padding: 0 14px; border: 0; border-radius: var(--radius); cursor: pointer;
+  background: var(--pad-face); border-bottom: 3px solid var(--pad-edge);
+  color: #e6e5e1; font: 600 16px/1 var(--font-ui); text-align: left;
+}
+.song > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.song:hover { background: var(--pad-hover); }
+.song:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+.song[aria-pressed="true"] { background: var(--pad-on); border-bottom-color: var(--pad-on-edge); color: #1d1f20; }
+.row { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #1d1f20; color: var(--pad-on); font-size: 13px; }
