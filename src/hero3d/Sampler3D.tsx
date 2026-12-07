@@ -32,6 +32,9 @@ export interface Sampler3DProps {
   textRef: RefObject<HTMLElement | null>;
 }
 
+// phones and tablets draw at 1.5x at most: sharp enough, and light on small GPUs and batteries
+const DPR: [number, number] = matchMedia('(pointer: coarse)').matches ? [1, 1.5] : [1, 2];
+
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Works out this frame's state before any part draws (negative priority runs first). */
@@ -92,7 +95,7 @@ export default function Sampler3D({ jam, transport, textRef }: Sampler3DProps) {
         <Canvas
           frameloop={visible ? 'always' : 'never'}
           shadows="percentage"
-          dpr={[1, 2]}
+          dpr={DPR}
           camera={{ fov: 22, near: 0.1, far: 200, position: [0.8, 13.5, 17.5] }}
           gl={{ antialias: true, alpha: true }}
           onCreated={({ gl }) => { gl.toneMapping = THREE.NeutralToneMapping; }}

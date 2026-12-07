@@ -87,3 +87,63 @@
 .song:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
 .song[aria-pressed="true"] { background: var(--pad-on); border-bottom-color: var(--pad-on-edge); color: #1d1f20; }
 .row { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #1d1f20; color: var(--pad-on); font-size: 13px; }
+
+/* touch: no double-tap zoom on the controls, no text selection or callout on a long press */
+.jam :global(.key), .pad, .song { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.fx > :global(.key) { touch-action: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+/* dragging a fader moves the fader, not the page */
+.fader input { touch-action: none; }
+
+/* the song tape above each pad row, only when the panel stacks */
+.rowTape { display: none; }
+
+/* Laptops: the same unit, a little tighter. */
+@media (max-width: 1280px) {
+  .jam { min-width: 0; grid-template-columns: 200px 1fr 220px; gap: 16px 18px; padding: 24px; }
+  .section > :global(.key) { min-width: 0; padding: 0 14px; font-size: 16px; }
+  .transport > :global(.key) { min-width: 0; }
+  .top > :global(.lcd) { font-size: 19px; }
+}
+
+/* Tablets and phones: one column, top to bottom in the order you use it:
+   screen and effects, pads, Play, sections, volume. */
+@media (max-width: 1180px) {
+  .jam { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 22px 16px 18px; max-width: 720px; margin: 0 auto; }
+  .jam::before, .jam::after { width: 10px; height: 10px; top: 8px; left: 8px; }
+  .jam::after { left: auto; right: 8px; }
+  .brand { font-size: 24px; padding-left: 6px; }
+
+  .top { grid-column: auto; flex-wrap: wrap; gap: 12px 16px; }
+  .top > :global(.lcd) { flex: 1 1 100%; max-width: none; font-size: 18px; padding: 6px 12px; border-width: 6px; }
+  .leds { position: absolute; top: 22px; right: 22px; gap: 10px; } /* on the brand's line */
+  .fx { order: 2; flex: 1 1 100%; margin-left: 0; }
+  .fx > :global(.key) { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 0 6px; font-size: 16px; }
+
+  .songs { display: none; }
+  .rowTape { display: block; grid-column: 1 / -1; font-size: 14px; padding: 6px 10px; margin-top: 2px; }
+  .grid { grid-auto-rows: auto; padding: 10px; }
+  .pad { height: 52px; }
+  .heads { font-size: 15px; height: 22px; margin-top: 0; }
+
+  .picker { grid-column: auto; }
+  .pickerHead { height: auto; margin: 0 0 10px; font-size: 15px; line-height: 1.3; }
+  .list { height: auto; grid-template-rows: none; grid-auto-flow: row; grid-auto-rows: 46px; padding: 10px; }
+  .song { font-size: 15px; padding: 0 12px; }
+
+  .bottom { grid-column: auto; order: 1; flex-direction: column-reverse; align-items: stretch; gap: 16px; }
+  .transport { margin-left: 0; }
+  .transport > :global(.key) { flex: 1 1 0; min-width: 0; }
+  .sections { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .section > :global(.key) { width: 100%; min-width: 0; padding: 0 6px; font-size: 16px; }
+
+  .mixer { order: 2; }
+  .mixerTitle { margin-top: 0; height: 24px; }
+  .fader input { min-height: 150px; }
+}
+
+@media (max-width: 560px) {
+  .list { grid-template-columns: minmax(0, 1fr); }
+  .sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section { flex-direction: row; gap: 8px; }
+  .section > :global(.led--bar) { width: 8px; height: 30px; flex: none; }
+}

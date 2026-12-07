@@ -82,6 +82,9 @@ export class DemoAudio {
   private ensureContext(): AudioContext {
     if (this.ctx) return this.ctx;
     const ctx = new AudioContext({ latencyHint: 'interactive' });
+    // iPhones mute web audio when the ring switch is on silent unless the page says it plays media
+    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+    if (session) session.type = 'playback';
     this.master = new GainNode(ctx, { gain: 0.55 });
     this.gate = new GainNode(ctx, { gain: 1 });
     const limiter = new DynamicsCompressorNode(ctx, { threshold: -6, knee: 0, ratio: 20, attack: 0.002, release: 0.12 });

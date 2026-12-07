@@ -30,6 +30,7 @@ function EffectKey({ effect, held, jam }: { effect: Effect; held: boolean; jam: 
       type="button" className="key" aria-pressed={held} title={`Hold to apply (or hold ${effect.key})`}
       onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); press(); }}
       onPointerUp={release} onPointerCancel={release} onBlur={release}
+      onContextMenu={(e) => e.preventDefault()} // a long press on a phone would open the menu
       onKeyDown={(e) => onKey(e, true)} onKeyUp={(e) => onKey(e, false)}
     >
       {effect.key} {effect.name}
@@ -125,18 +126,24 @@ export function JamPanel({ jam, transport, audio }: Props) {
               {STEMS.map((stem) => <span key={stem.id}>{stem.name}</span>)}
             </div>
             <div className={styles.grid}>
-              {Array.from({ length: ROWS }, (_, row) => STEMS.map((stem, c) => {
-                const s = state.songs[row];
-                if (s === undefined) return <button key={`${row}-${stem.id}`} type="button" className={styles.pad} disabled aria-label="Empty row" />;
-                const on = state.active[c] === s;
-                return (
-                  <button
-                    key={`${SONGS[s].id}-${stem.id}`} type="button" aria-pressed={on} aria-label={`${SONGS[s].title} ${stem.name}`}
-                    className={`${styles.pad}${on && hit ? ` ${styles.hit}` : ''}`}
-                    onClick={() => jam.togglePad(s, c)}
-                  />
-                );
-              }))}
+              {Array.from({ length: ROWS }, (_, row) => [
+                // the row's song on a strip of tape above its pads; shown only when the panel stacks on small screens
+                <span key={`tape-${row}`} className={`tape ${styles.rowTape}`} aria-hidden="true">
+                  {state.songs[row] === undefined ? 'Empty' : SONGS[state.songs[row]].title}
+                </span>,
+                ...STEMS.map((stem, c) => {
+                  const s = state.songs[row];
+                  if (s === undefined) return <button key={`${row}-${stem.id}`} type="button" className={styles.pad} disabled aria-label="Empty row" />;
+                  const on = state.active[c] === s;
+                  return (
+                    <button
+                      key={`${SONGS[s].id}-${stem.id}`} type="button" aria-pressed={on} aria-label={`${SONGS[s].title} ${stem.name}`}
+                      className={`${styles.pad}${on && hit ? ` ${styles.hit}` : ''}`}
+                      onClick={() => jam.togglePad(s, c)}
+                    />
+                  );
+                }),
+              ])}
             </div>
           </div>
         </>

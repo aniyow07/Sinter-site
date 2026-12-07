@@ -13,7 +13,7 @@ export function Demo({ jam, transport, audio }: { jam: JamStore; transport: Tran
         <JamPanel jam={jam} transport={transport} audio={audio} />
       </div>
       <div className="wrap">
-        <p className={styles.hint}>Hold 1, 2 or 3 for effects. Each song is a 16-bar clip, split and locked by Sinter. Songs by Daft Punk.</p>
+        <p className={styles.hint}><span className={styles.keyHint}>Hold 1, 2 or 3 for effects.</span><span className={styles.touchHint}>Hold an effect key for effects.</span> Each song is a 16-bar clip, split and locked by Sinter. Songs by Daft Punk.</p>
       </div>
     </Section>
   );
