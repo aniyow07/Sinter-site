@@ -19,8 +19,8 @@ export function Hero({ jam, transport }: { jam: JamStore; transport: Transport }
             Sinter splits songs into vocals, drums, bass and other on your own GPU, then locks them to one tempo and key so you can mash them up live.
           </p>
           <div className={styles.actions}>
-            <a className="btn" href="#demo">Try it in your browser</a>
-            <a className="btn btn--alt" href="#download">Download for Windows</a>
+            <a className="btn" href="#video">Watch the demo</a>
+            <a className="btn btn--alt" href="#demo">Try it in your browser</a>
           </div>
         </div>
       </div>
@@ -32,7 +32,7 @@ export function Hero({ jam, transport }: { jam: JamStore; transport: Transport }
         </ErrorBoundary>
       </div>
       <div className={`wrap ${styles.foot}`}>
-        <p className={styles.note}><b>Free for Windows.</b> Runs on your own graphics card. No account, nothing uploaded.</p>
+        <p className={styles.note}><b>A Windows desktop app.</b> Runs on your own graphics card. No account, nothing uploaded.</p>
       </div>
     </section>
   );

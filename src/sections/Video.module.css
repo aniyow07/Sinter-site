@@ -1,0 +1,20 @@
+/* The demo video: a dark 16:9 screen, the player loads in it on play. */
+
+.screen {
+  position: relative; margin-top: 40px; aspect-ratio: 16 / 9;
+  background: var(--well); border-radius: 6px; overflow: hidden;
+  box-shadow: inset 0 0 0 1px #26282b, 0 1px 0 rgba(0, 0, 0, .18), 0 18px 40px -24px rgba(0, 0, 0, .45);
+}
+.screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 24px; }
+.label { position: absolute; top: 20px; left: 24px; font: 18px/1 var(--font-lcd); color: #7d7c78; text-transform: uppercase; letter-spacing: 1px; }
+.from { font-size: 15px; color: #8d8c87; }
+.from a { color: #c9c8c2; }
+.from a:focus-visible { outline: 3px solid var(--pad-on); outline-offset: 2px; }
+
+@media (max-width: 560px) {
+  .label { display: none; }
+  .cover { gap: 12px; }
+  .from { font-size: 13px; text-align: center; }
+}
